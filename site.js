@@ -1,0 +1,106 @@
+'use strict';
+
+document.documentElement.classList.add('js');
+const menu = document.querySelector('.menu');
+const nav = document.querySelector('nav');
+const links = [...nav.querySelectorAll('a')];
+const sections = links.map(link => document.querySelector(link.hash));
+const header = document.querySelector('header');
+
+function toggleMenu(open) {
+  nav.classList.toggle('open', open);
+  menu.setAttribute('aria-expanded', String(open));
+  menu.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+}
+menu.addEventListener('click', () => {
+  const opening = !nav.classList.contains('open');
+  toggleMenu(opening);
+  if (opening) nav.querySelector('a').focus({preventScroll:true});
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && nav.classList.contains('open')) {
+    toggleMenu(false);
+    menu.focus();
+  }
+});
+document.addEventListener('click', e => {
+  if (!menu.contains(e.target)) toggleMenu(false);
+});
+header.addEventListener('focusout', e => {
+  if (e.relatedTarget && !header.contains(e.relatedTarget)) toggleMenu(false);
+});
+matchMedia('(max-width:760px)').addEventListener('change', () => toggleMenu(false));
+
+let current = -1;
+function showCurrentSection() {
+  const line = header.offsetHeight + window.innerHeight * .28;
+  let i = 0;
+  sections.forEach((section, index) => {
+    if (section.getBoundingClientRect().top <= line) i = index;
+  });
+  if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) i = sections.length-1;
+  if (i === current) return;
+  current = i;
+  links.forEach((link, index) => {
+    if (i === index) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  });
+}
+showCurrentSection();
+window.addEventListener('scroll', showCurrentSection, {passive:true});
+window.addEventListener('resize', showCurrentSection);
+
+const dialog = document.querySelector('dialog');
+for (const button of document.querySelectorAll('[data-details]')) {
+  button.addEventListener('click', () => {
+    const detail = document.getElementById(button.dataset.details).content.cloneNode(true);
+    dialog.querySelector('.detail').replaceChildren(detail);
+    dialog.showModal();
+    dialog.scrollTop = 0;
+  });
+}
+dialog.addEventListener('click', e => {
+  if (e.target !== dialog) return;
+  const box = dialog.getBoundingClientRect();
+  if (e.clientX < box.left || e.clientX > box.right || e.clientY < box.top || e.clientY > box.bottom) dialog.close();
+});
+
+const copy = document.querySelector('.copy');
+if (navigator.clipboard?.writeText) {
+  copy.hidden = false;
+  let timer;
+  copy.addEventListener('click', async () => {
+    const address = document.querySelector('.address');
+    const status = document.querySelector('[role="status"]');
+    try {
+      await navigator.clipboard.writeText(address.textContent);
+      status.textContent = 'Copied';
+    } catch {
+      const selection = window.getSelection();
+      selection.selectAllChildren(address);
+      status.textContent = 'Email selected. Copy it to your clipboard.';
+    }
+    clearTimeout(timer);
+    timer = setTimeout(() => { status.textContent = '' }, 3000);
+  });
+}
+
+// Two original illustrations use the same point and curve motifs as the hero.
+function drawCovers() {
+  const svg = shapes => '<svg viewBox="0 0 640 252" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg">' + shapes + '</svg>';
+  let ranking = '', reasoning = '';
+  for (let i = 0; i < 42; i++) {
+    const y = 11*i-94, wave = Math.cos(i*.19);
+    const d = 'M-10 '+y+' C166 '+(y+wave*120)+' 216 '+(286-i*3)+' 350 '+(140+wave*52)+' S505 '+(y-65)+' 670 '+(y-37);
+    ranking += '<path d="'+d+'" stroke="#94e8ff" stroke-width="1.4" stroke-opacity=".67" stroke-dasharray=".01 5.8" stroke-linecap="round"/>';
+    if (i%7===1) ranking += '<path d="'+d+'" stroke="#fff" stroke-width="1.1" stroke-opacity=".84"/>';
+  }
+  for (let i=0; i<66; i++) {
+    const x=75+7.6*i, y=126+39*Math.sin(i*.085);
+    const angle = -38+1.85*i;
+    reasoning += '<rect x="-114" y="-92" width="228" height="184" rx="46" transform="translate('+x+' '+y+') rotate('+angle+')" stroke="#fff" stroke-opacity="'+(.4+.35*i/65)+'" stroke-width="1.25"/>';
+  }
+  document.querySelector('.ranking').innerHTML=svg(ranking);
+  document.querySelector('.reasoning').innerHTML=svg(reasoning);
+}
+drawCovers();
