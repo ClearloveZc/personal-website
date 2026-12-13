@@ -71,9 +71,8 @@ button.menu { display:none }
 .intro > * { pointer-events:auto; width:fit-content }
 .location { color:var(--label-2); gap:.38rem; font-size:1rem; letter-spacing:-.015em; font-weight:500; margin-bottom:1.24rem }
 .location .icon { width:1.13rem; height:1.13rem; margin-left:-.13rem }
-h1 { font-size:clamp(3.35rem,5.52vw,4.94rem); font-weight:650; letter-spacing:-.055em; line-height:1.045; margin-left:-.037em }
-.profession { font-size:clamp(1.74rem,2.37vw,2.1rem); line-height:1.2; letter-spacing:-.033em; font-weight:550; color:var(--accent); margin-top:.72rem }
-.bio { margin-top:1.55rem; font-size:clamp(1.13rem,1.46vw,1.31rem); line-height:1.55; color:var(--label-2); letter-spacing:-.016em; max-width:25em; text-wrap:balance }
+h1 { font-size:clamp(3.35rem,5.8vw,5.2rem); font-weight:650; letter-spacing:-.055em; line-height:1.045; margin-left:-.037em }
+.bio { margin-top:1.55rem; font-size:clamp(1.15rem,1.54vw,1.39rem); line-height:1.55; color:var(--label-2); letter-spacing:-.016em; max-width:23em; text-wrap:pretty }
 .bio strong { font-weight:550; color:var(--label) }
 .socials { gap:2rem; flex-wrap:wrap; margin-top:1.8rem }
 .socials a, .repo-link { gap:.55rem; font-size:1rem; letter-spacing:-.015em; font-weight:500; transition:color .18s }
@@ -159,7 +158,6 @@ html:has(dialog[open]) { overflow:hidden }
 @media (max-width:900px) {
   .hero { grid-template-columns:54% 46%; min-height:28rem }
   h1 { font-size:max(2.65rem,5.9vw) }
-  .profession { font-size:max(1.38rem,3vw) }
   .bio { font-size:1.06rem }
   .socials { gap:1.4rem }
   .job-top { flex-wrap:wrap; margin-bottom:1.15rem }
@@ -186,7 +184,6 @@ html:has(dialog[open]) { overflow:hidden }
   .intro { padding:clamp(3rem,9vw,4rem) 0 0 }
   .location { margin-bottom:1rem; font-size:.95rem }
   h1 { font-size:clamp(2.49rem,11.65vw,4.45rem); letter-spacing:-.059em }
-  .profession { font-size:clamp(1.34rem,5.61vw,2.05rem); margin-top:.6rem; letter-spacing:-.035em }
   .bio { margin-top:1.12rem; max-width:29em; font-size:1.08rem }
   .socials { gap:clamp(.95rem,5vw,1.75rem); margin-top:1.15rem }
   .socials a { font-size:.95rem; gap:.42rem }
