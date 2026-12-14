@@ -104,3 +104,36 @@ function drawCovers() {
   document.querySelector('.reasoning').innerHTML=svg(reasoning);
 }
 drawCovers();
+
+// A decorative wireframe of network traffic, independent of the research datasets.
+function drawSignal() {
+  const svg = document.createElementNS('http://www.w3.org/2000/svg','svg');
+  svg.setAttribute('viewBox', '0 0 600 340');
+  svg.setAttribute('preserveAspectRatio', 'xMidYMid slice');
+  function add(tag, attributes) {
+    const el = document.createElementNS(svg.namespaceURI,tag);
+    for (const [key,value] of Object.entries(attributes)) el.setAttribute(key, value);
+    svg.appendChild(el);
+  }
+  function point(x, row) {
+    const u = x - row*2.9;
+    const wave = 18*Math.sin(.019*u+row*.063) + 10*Math.cos(.048*u-row*.052);
+    const spike = Math.exp(-(((x-354-(row-18)*3)/47)**2 + ((row-18)/10)**2));
+    const y = 118 + row*4.35 + wave - 139*spike;
+    return [x, +y.toFixed(1)];
+  }
+  for (let row=0; row<40; row++) {
+    const path = [];
+    for (let x=-4; x<=604; x+=4) path.push(point(x,row).join(','));
+    add('polyline', {points:path.join(' '), stroke:'currentColor', 'stroke-width':1.35, opacity: .26+.47*row/40});
+    for (let x=14+(row%4)*23; x<602; x+=92) {
+      const [cx,cy]=point(x,row);
+      add('circle', {cx,cy,r:1.45,fill:'currentColor',opacity:.76});
+    }
+  }
+  const [cx,cy]=point(354,18);
+  for (const r of [22,13]) add('circle',{cx,cy,r,stroke:'currentColor',opacity:r === 22 ? .35 : .6});
+  add('circle',{cx,cy,r:6,fill:'currentColor'});
+  document.querySelector('.signal').appendChild(svg);
+}
+drawSignal();
