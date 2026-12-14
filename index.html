@@ -3,21 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <title>Zhenchao Chai</title>
-  <meta name="description" content="Zhenchao Chai is a computer science graduate student at NYU Courant. Selected work in recommender systems, AI agents and network security.">
+  <title data-zh="柴震超 · Zhenchao Chai">Zhenchao Chai</title>
+  <meta data-zh-content="柴震超，纽约大学计算机科学硕士在读。这里记录了我在推荐系统、AI 智能体和网络安全方面的实习、研究与项目经历。" name="description" content="Zhenchao Chai is a computer science graduate student at NYU Courant. Selected work in recommender systems, AI agents and network security.">
   <meta name="author" content="Zhenchao Chai">
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#101012" media="(prefers-color-scheme: dark)">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Zhenchao Chai">
-  <meta property="og:description" content="Computer science at NYU Courant. Internships in AI and software engineering, plus research on network anomaly detection at BUPT.">
+  <meta data-zh-content="柴震超 · Zhenchao Chai" property="og:title" content="Zhenchao Chai">
+  <meta data-zh-content="纽约大学计算机科学硕士在读，曾在 TikTok 和字节跳动实习，研究方向包括推荐系统、AI 智能体和网络安全。" property="og:description" content="Computer science at NYU Courant. Internships in AI and software engineering, plus research on network anomaly detection at BUPT.">
   <link rel="icon" href="./monogram.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./styles.css">
-  <script defer src="./site.js"></script>
-  <script defer src="./field.js"></script>
+  <link rel="stylesheet" href="./styles.css?v=3">
+  <script defer src="./site.js?v=3"></script>
+  <script defer src="./field.js?v=3"></script>
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
+  <a class="skip" href="#main" data-zh="跳到正文">Skip to content</a>
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
     <symbol id="monogram" viewBox="0 0 65 40"><path d="M7 11C17 6 38 4 39 6.5 40 9 5 28 3.5 36 9 33 22 29 34 29M56 14C60 10 62 3 55 4.5 44 6.5 27 22 31 31 35 40 55 27 61 21" stroke="currentColor" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round" fill="none"/></symbol>
     <symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol>
@@ -28,28 +28,35 @@
   </svg>
   <header class="header">
     <div class="wrap bar">
-      <a class="brand" href="#about" aria-label="Zhenchao Chai, home"><svg aria-hidden="true"><use href="#monogram"/></svg></a>
-      <nav id="navigation" aria-label="Sections">
-        <a href="#about" aria-current="location">About</a>
-        <a href="#experience">Experience</a>
-        <a href="#research">Research</a>
-        <a href="#projects">Projects</a>
-        <a href="#education">Education</a>
+      <a class="brand" href="#about" data-zh-label="柴震超，返回首页" aria-label="Zhenchao Chai, home"><svg aria-hidden="true"><use href="#monogram"/></svg></a>
+      <nav id="navigation" data-zh-label="网站导航" aria-label="Sections">
+        <a href="#about" aria-current="location" data-zh="关于我">About</a>
+        <a href="#experience" data-zh="实习经历">Experience</a>
+        <a href="#research" data-zh="科研经历">Research</a>
+        <a href="#projects" data-zh="精选项目">Projects</a>
+        <a href="#education" data-zh="教育背景">Education</a>
       </nav>
-      <a class="contact-link" href="#contact">Get in touch</a>
-      <button class="menu" aria-expanded="false" aria-controls="navigation" aria-label="Open menu"><span></span><span></span></button>
+      <div class="bar-actions">
+        <button class="language" type="button" aria-label="切换到中文" lang="zh-CN" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19"/></g></svg>
+          <span>中文</span>
+        </button>
+        <a class="contact-link" href="#contact" data-zh="联系我">Get in touch</a>
+      </div>
+      <button class="menu" aria-expanded="false" aria-controls="navigation" data-zh-label="打开菜单" aria-label="Open menu"><span></span><span></span></button>
     </div>
   </header>
   <main id="main">
     <section class="wrap hero" id="about" aria-labelledby="name">
       <div class="intro">
-        <p class="location"><svg class="icon" aria-hidden="true"><use href="#pin"/></svg>New York, NY</p>
-        <h1 id="name">Zhenchao Chai</h1>
-        <p class="bio">I’m pursuing an M.S. in Computer Science at <strong>NYU&nbsp;Courant</strong>. I’ve built recommender systems at <strong>TikTok</strong> and AI agents at <strong>ByteDance</strong>.</p>
+        <p class="location" data-zh="美国纽约"><svg class="icon" aria-hidden="true"><use href="#pin"/></svg>New York, NY</p>
+        <h1 id="name" data-zh="柴震超">Zhenchao Chai</h1>
+        <p class="bio" lang="en">I’m pursuing an M.S. in Computer Science at <strong>NYU&nbsp;Courant</strong>. I’ve built recommender systems at <strong>TikTok</strong> and AI agents at <strong>ByteDance</strong>.</p>
+        <p class="bio" lang="zh-CN" hidden>我在<strong>纽约大学柯朗数学科学研究所</strong>攻读计算机科学硕士。曾在 <strong>TikTok</strong> 开发推荐系统，在<strong>字节跳动</strong>构建 AI 智能体。</p>
         <div class="socials">
           <a href="https://github.com/ClearloveZc" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#github"/></svg>GitHub</a>
           <a href="https://www.linkedin.com/in/zhenchao-chai/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#linkedin"/></svg>LinkedIn</a>
-          <a href="mailto:chaizc1124@gmail.com"><svg class="icon" aria-hidden="true"><use href="#mail"/></svg>Email</a>
+          <a href="mailto:chaizc1124@gmail.com" data-zh="邮箱"><svg class="icon" aria-hidden="true"><use href="#mail"/></svg>Email</a>
         </div>
       </div>
       <div class="sculpture" aria-hidden="true">
@@ -58,163 +65,176 @@
     </section>
     <section class="band" id="experience" aria-labelledby="exp-title">
       <div class="wrap">
-        <h2 id="exp-title">Experience</h2>
+        <h2 id="exp-title" data-zh="实习经历">Experience</h2>
         <div class="pair">
         <article class="card job">
-          <div class="job-top"><svg class="mark tiktok" aria-hidden="true" viewBox="0 0 40 40"><g transform="translate(8 8)"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z" fill="#25F4EE" transform="translate(-1 -.8)"/><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z" fill="#fe2c55" transform="translate(1.1 1.1)"/><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z" fill="#fff"/></g></svg><h3>TikTok</h3><div class="dates">May – Aug 2026<span>San Jose, CA</span></div></div>
-          <p class="role">Machine Learning Engineer Intern</p>
-          <p class="focus-area">Model Training and Ad Serving Systems</p>
-          <p class="summary">I built and shipped models that predict when a coupon will change a shopper’s decision on TikTok Shop.</p>
-          <button class="more" data-details="tiktok" aria-label="Read more about TikTok" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button>
+          <div class="job-top"><svg class="mark tiktok" aria-hidden="true" viewBox="0 0 40 40"><g transform="translate(8 8)"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z" fill="#25F4EE" transform="translate(-1 -.8)"/><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z" fill="#fe2c55" transform="translate(1.1 1.1)"/><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z" fill="#fff"/></g></svg><h3>TikTok</h3><div class="dates" data-zh="2026 年 5–8 月">May – Aug 2026<span data-zh="美国圣何塞">San Jose, CA</span></div></div>
+          <p class="role" data-zh="机器学习工程师实习生">Machine Learning Engineer Intern</p>
+          <p class="focus-area" data-zh="模型训练与广告投放系统">Model Training and Ad Serving Systems</p>
+          <p class="summary" data-zh="我为 TikTok Shop 训练并上线了优惠券增益模型，用来预测发券能否促成原本不会发生的购买。">I built and shipped models that predict when a coupon will change a shopper’s decision on TikTok Shop.</p>
+          <button class="more" data-details="tiktok" data-zh-label="查看TikTok的详情" aria-label="Read more about TikTok" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button>
 
           <template id="tiktok">
             <p class="category">TikTok</p>
-            <h2 id="detail-title">How do you decide when a coupon is worth offering?</h2>
-            <p>I trained a model to estimate how different discounts would change the chances of a click or purchase. That let the ranking system weigh the extra value of each offer against its cost.</p>
-            <p>I integrated the model into the C++ ad serving pipeline and tested it with live traffic. An A/B test showed an increase in advertiser value, and we rolled the system out to all traffic.</p>
+            <h2 id="detail-title" data-zh="什么时候发优惠券最划算？">How do you decide when a coupon is worth offering?</h2>
+            <p data-zh="我训练了一个模型，估算不同折扣对点击率和购买率的影响。排序系统据此比较每档优惠带来的额外收益和发券成本。">I trained a model to estimate how different discounts would change the chances of a click or purchase. That let the ranking system weigh the extra value of each offer against its cost.</p>
+            <p data-zh="我将模型接入 C++ 广告投放系统，并用线上流量进行 A/B 测试。实验显示广告主价值提升后，团队将这套系统全量上线。">I integrated the model into the C++ ad serving pipeline and tested it with live traffic. An A/B test showed an increase in advertiser value, and we rolled the system out to all traffic.</p>
           </template>
         </article>
         <article class="card job">
-          <div class="job-top"><svg class="mark byte" aria-hidden="true" viewBox="0 0 40 40"><g transform="translate(7 7) scale(1.08)"><path fill="#2e59d9" d="M0 2.572l4.115 1.0642v16.7354L0 21.428V2.572z"/><path fill="#35c7c7" d="M6.5291 10.8965l4.115 1.0641v8.9786l-4.115 1.0642z"/><path fill="#167cdd" d="M17.4553 8.1925v11.107l-4.1228-1.0642V9.2568z"/><path fill="#00c2bd" d="M19.8772 1.4685L24 2.5326v18.9426l-4.1228 1.0563V1.4685z"/></g></svg><h3>ByteDance</h3><div class="dates">Mar – Jul 2025<span>Beijing, China</span></div></div>
-          <p class="role">Machine Learning Engineer Intern</p>
-          <p class="focus-area">LLM Post-Training and Agent Development</p>
-          <p class="summary">I fine-tuned language models for content review and built agents that research questions and operate Android apps.</p>
-          <button class="more" data-details="byte" aria-label="Read more about ByteDance" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button>
+          <div class="job-top"><svg class="mark byte" aria-hidden="true" viewBox="0 0 40 40"><g transform="translate(7 7) scale(1.08)"><path fill="#2e59d9" d="M0 2.572l4.115 1.0642v16.7354L0 21.428V2.572z"/><path fill="#35c7c7" d="M6.5291 10.8965l4.115 1.0641v8.9786l-4.115 1.0642z"/><path fill="#167cdd" d="M17.4553 8.1925v11.107l-4.1228-1.0642V9.2568z"/><path fill="#00c2bd" d="M19.8772 1.4685L24 2.5326v18.9426l-4.1228 1.0563V1.4685z"/></g></svg><h3 data-zh="字节跳动">ByteDance</h3><div class="dates" data-zh="2025 年 3–7 月">Mar – Jul 2025<span data-zh="中国北京">Beijing, China</span></div></div>
+          <p class="role" data-zh="机器学习工程师实习生">Machine Learning Engineer Intern</p>
+          <p class="focus-area" data-zh="大模型后训练与智能体开发">LLM Post-Training and Agent Development</p>
+          <p class="summary" data-zh="我为内容审核微调了大语言模型，还开发了能自主调研问题、操作安卓应用的智能体。">I fine-tuned language models for content review and built agents that research questions and operate Android apps.</p>
+          <button class="more" data-details="byte" data-zh-label="查看字节跳动的详情" aria-label="Read more about ByteDance" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button>
 
           <template id="byte">
-            <p class="category">ByteDance</p>
-            <h2 id="detail-title">How can a model apply a changing set of rules?</h2>
-            <p>I built a retrieval system that brought relevant policy clauses and past cases into each moderation decision. I also used errors from evaluations to identify where the model needed more training.</p>
-            <p>For a separate project, I built an agent that could plan a task, inspect an Android screen, take an action, and revise its plan based on the result.</p>
+            <p class="category" data-zh="字节跳动">ByteDance</p>
+            <h2 id="detail-title" data-zh="审核规则不断变化，模型怎样跟上？">How can a model apply a changing set of rules?</h2>
+            <p data-zh="我搭建了检索系统，让模型每次审核时都能查阅相关规则和历史案例。我还分析了评测中的错误，找出需要补充训练的场景。">I built a retrieval system that brought relevant policy clauses and past cases into each moderation decision. I also used errors from evaluations to identify where the model needed more training.</p>
+            <p data-zh="在另一个项目中，我开发了一个移动端智能体。它能规划任务、读取安卓界面、执行操作，并根据结果调整下一步计划。">For a separate project, I built an agent that could plan a task, inspect an Android screen, take an action, and revise its plan based on the result.</p>
           </template>
         </article>
         </div>
         <div class="other-jobs">
-          <article class="job-row">
-            <div class="position">
+          <article class="card job">
+            <div class="job-top">
+              <svg class="mark oideion" aria-hidden="true" viewBox="0 0 40 40">
+                <g fill="none" stroke="#faf7ed" stroke-width="2.25">
+                  <ellipse cx="14.25" cy="20" rx="7.1" ry="9.4"/>
+                  <path d="M32 13.2c-1.3-1.8-3-2.6-5.3-2.6-3.1 0-5.2 1.9-5.2 4.5 0 5.8 10.8 3.5 10.8 9.7 0 2.7-2.4 4.6-5.7 4.6-2.5 0-4.6-1.1-5.9-3.1"/>
+                </g>
+              </svg>
               <h3>Oideion Studios</h3>
-              <p>AI Engineer Intern <span>Multimodal GenAI</span></p>
+              <div class="dates" data-zh="2025 年 9–12 月">Sep – Dec 2025<span data-zh="纽约布鲁克林">Brooklyn, NY</span></div>
             </div>
-            <p class="job-summary">I fine-tuned an image model to turn room dimensions and style preferences into interior designs.</p>
-            <p class="dates">Sep – Dec 2025<span>Brooklyn, NY</span></p>
-            <button class="more" data-details="oideion" aria-label="Read more about Oideion Studios" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button>
+            <p class="role" data-zh="AI 工程师实习生">AI Engineer Intern</p>
+            <p class="focus-area" data-zh="多模态生成式 AI">Multimodal GenAI</p>
+            <p class="summary" data-zh="我微调了图像生成模型，让设计师能根据房间尺寸和风格偏好生成室内设计方案。">I fine-tuned an image model to turn room dimensions and style preferences into interior designs.</p>
+            <button class="more" data-details="oideion" data-zh-label="查看Oideion Studios的详情" aria-label="Read more about Oideion Studios" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button>
             <template id="oideion">
               <p class="category">Oideion Studios</p>
-              <h2 id="detail-title">Can a generated room match a designer’s brief?</h2>
-              <p>I paired architectural layouts with descriptions of room size, style and design constraints. I then fine-tuned Qwen-Image to follow those instructions more closely.</p>
-              <p>I used eight-bit quantization to reduce the model’s memory footprint and integrated it into a web app where designers could see layouts as the model generated them.</p>
+              <h2 id="detail-title" data-zh="怎样让生成的室内效果图符合设计要求？">Can a generated room match a designer’s brief?</h2>
+              <p data-zh="我将建筑平面图与描述空间尺寸、风格和设计限制的文字配对，用这些样本微调 Qwen-Image，让生成结果更贴合设计要求。">I paired architectural layouts with descriptions of room size, style and design constraints. I then fine-tuned Qwen-Image to follow those instructions more closely.</p>
+              <p data-zh="我通过 8 位量化降低显存占用，并将模型接入网页应用，让设计师可以实时查看生成中的布局。">I used eight-bit quantization to reduce the model’s memory footprint and integrated it into a web app where designers could see layouts as the model generated them.</p>
             </template>
           </article>
-          <article class="job-row">
-            <div class="position">
-              <h3>Aishang Fashion Technology</h3>
-              <p>Machine Learning Engineer Intern <span>Large Language Models</span></p>
+          <article class="card job">
+            <div class="job-top">
+              <svg class="mark aishang" aria-hidden="true" viewBox="0 0 40 40">
+                <path fill="#fff9f6" fill-rule="evenodd" d="M6.7 31.5v-1.2h2.2L19.2 7.7h1.9l10.1 22.6h2.1v1.2H21.6v-1.2h3.9l-2.8-6.5H13.6l-2.8 6.5h3.6v1.2zm7.5-9.2H22l-3.8-8.9z"/>
+              </svg>
+              <h3 data-zh="时尚爱尚科技">Aishang Fashion Technology</h3>
+              <div class="dates" data-zh="2024 年 10 月至 2025 年 2 月">Oct 2024 – Feb 2025<span data-zh="中国北京">Beijing, China</span></div>
             </div>
-            <p class="job-summary">I fine-tuned language models for fashion design and built a service that could handle many design requests at once.</p>
-            <p class="dates">Oct 2024 – Feb 2025<span>Beijing, China</span></p>
-            <button class="more" data-details="aishang" aria-label="Read more about Aishang Fashion Technology" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button>
+            <p class="role" data-zh="机器学习工程师实习生">Machine Learning Engineer Intern</p>
+            <p class="focus-area" data-zh="大语言模型">Large Language Models</p>
+            <p class="summary" data-zh="我为服装设计微调了大语言模型，并搭建了能同时处理大量设计请求的推理服务。">I fine-tuned language models for fashion design and built a service that could handle many design requests at once.</p>
+            <button class="more" data-details="aishang" data-zh-label="查看时尚爱尚科技的详情" aria-label="Read more about Aishang Fashion Technology" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button>
             <template id="aishang">
-              <p class="category">Aishang Fashion Technology</p>
-              <h2 id="detail-title">How can a design tool handle many requests at once?</h2>
-              <p>I fine-tuned Qwen2.5 on examples and used preference data to improve its responses. I used DeepSpeed and FlashAttention to reduce GPU memory use during training.</p>
-              <p>I deployed the models with vLLM on Kubernetes. Continuous batching let the service start new requests as soon as space opened up in a running batch.</p>
+              <p class="category" data-zh="时尚爱尚科技">Aishang Fashion Technology</p>
+              <h2 id="detail-title" data-zh="如何让设计工具同时响应大量请求？">How can a design tool handle many requests at once?</h2>
+              <p data-zh="我用服装设计样例微调 Qwen2.5，再用偏好数据改善模型的回答。训练时，我通过 DeepSpeed 和 FlashAttention 降低显存占用。">I fine-tuned Qwen2.5 on examples and used preference data to improve its responses. I used DeepSpeed and FlashAttention to reduce GPU memory use during training.</p>
+              <p data-zh="我在 Kubernetes 上用 vLLM 部署模型。通过连续批处理，一批请求中只要有任务完成，服务就能立即接收新请求。">I deployed the models with vLLM on Kubernetes. Continuous batching let the service start new requests as soon as space opened up in a running batch.</p>
             </template>
           </article>
-          <article class="job-row">
-            <div class="position">
-              <h3>Tiger Brokers</h3>
-              <p>Software Engineer Intern <span>Trading Risk Systems</span></p>
+          <article class="card job">
+            <div class="job-top">
+              <img class="mark tiger" src="./tiger-brokers.png" width="53" height="53" alt="">
+              <h3 data-zh="老虎证券">Tiger Brokers</h3>
+              <div class="dates" data-zh="2024 年 6–8 月">Jun – Aug 2024<span data-zh="中国北京">Beijing, China</span></div>
             </div>
-            <p class="job-summary">I built backend services that check trading limits and keep risk records up to date as trades come in.</p>
-            <p class="dates">Jun – Aug 2024<span>Beijing, China</span></p>
-            <button class="more" data-details="tiger" aria-label="Read more about Tiger Brokers" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button>
+            <p class="role" data-zh="软件工程师实习生">Software Engineer Intern</p>
+            <p class="focus-area" data-zh="交易风控系统">Trading Risk Systems</p>
+            <p class="summary" data-zh="我开发了交易风控后端服务，在处理每笔交易时校验额度，并及时更新风险记录。">I built backend services that check trading limits and keep risk records up to date as trades come in.</p>
+            <button class="more" data-details="tiger" data-zh-label="查看老虎证券的详情" aria-label="Read more about Tiger Brokers" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button>
             <template id="tiger">
-              <p class="category">Tiger Brokers</p>
-              <h2 id="detail-title">How do trading limits stay in sync?</h2>
-              <p>I worked on a Java and Spring Boot service that checked trading limits. I added a Redis cache for frequent lookups and used distributed locks to coordinate concurrent updates.</p>
-              <p>The service sent events through Kafka so other components could update their limits. I used Cassandra to store an audit trail of those changes.</p>
+              <p class="category" data-zh="老虎证券">Tiger Brokers</p>
+              <h2 id="detail-title" data-zh="交易额度如何保持同步？">How do trading limits stay in sync?</h2>
+              <p data-zh="我参与开发了基于 Java 和 Spring Boot 的交易额度校验服务，用 Redis 缓存高频查询结果，并用分布式锁协调并发更新。">I worked on a Java and Spring Boot service that checked trading limits. I added a Redis cache for frequent lookups and used distributed locks to coordinate concurrent updates.</p>
+              <p data-zh="服务通过 Kafka 发送变更事件，通知其他组件更新额度。我用 Cassandra 保存变更记录，供后续审计。">The service sent events through Kafka so other components could update their limits. I used Cassandra to store an audit trail of those changes.</p>
             </template>
           </article>
         </div>
       </div>
     </section>
     <section class="wrap" id="research" aria-labelledby="research-title">
-      <h2 id="research-title">Research</h2>
+      <h2 id="research-title" data-zh="科研经历">Research</h2>
       <article class="study">
         <div class="study-text">
-          <p class="category">Research Assistant (Network Security) <span>Jan 2024 – Jun 2025</span></p>
-          <h3>Network anomaly detection</h3>
-          <p class="institution">Beijing University of Posts and Telecommunications</p>
-          <p class="summary">I studied how to spot rare attacks in network traffic. When training data was scarce, I generated additional examples and compared how well different models recognized each type of attack.</p>
-          <button class="research-link" aria-label="Research methods for network anomaly detection" data-details="bupt" aria-haspopup="dialog">Research methods<svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button>
+          <p class="category" data-zh="网络安全研究助理">Research Assistant (Network Security) <span data-zh="2024 年 1 月至 2025 年 6 月">Jan 2024 – Jun 2025</span></p>
+          <h3 data-zh="网络异常检测">Network anomaly detection</h3>
+          <p class="institution" data-zh="北京邮电大学">Beijing University of Posts and Telecommunications</p>
+          <p class="summary" data-zh="我研究如何从网络流量中识别罕见攻击。针对训练样本不足的问题，我生成了补充样本，并比较不同模型对各类攻击的识别效果。">I studied how to spot rare attacks in network traffic. When training data was scarce, I generated additional examples and compared how well different models recognized each type of attack.</p>
+          <button class="research-link" data-zh-label="查看网络异常检测的研究方法" aria-label="Research methods for network anomaly detection" data-details="bupt" aria-haspopup="dialog" data-zh="研究方法">Research methods<svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button>
         </div>
         <div class="signal" aria-hidden="true"></div>
         <template id="bupt">
-          <p class="category">Network security · BUPT</p>
-          <h2 id="detail-title">How can a model learn to detect a rare attack?</h2>
-          <p>I used a conditional generative adversarial network to generate traffic for specific attack types, so I could expand the smallest classes in the training set.</p>
-          <p>I trained CNN–LSTM and Transformer models on CSE-CIC-IDS2018 and UNSW-NB15. I also tested whether combining predictions from XGBoost and a random forest with a neural network could improve classification across attack types.</p>
+          <p class="category" data-zh="网络安全 · 北京邮电大学">Network security · BUPT</p>
+          <h2 id="detail-title" data-zh="罕见攻击样本很少，模型如何学会识别？">How can a model learn to detect a rare attack?</h2>
+          <p data-zh="我使用条件生成对抗网络，为指定类型的攻击生成模拟流量，补充训练集中样本最少的类别。">I used a conditional generative adversarial network to generate traffic for specific attack types, so I could expand the smallest classes in the training set.</p>
+          <p data-zh="我在 CSE-CIC-IDS2018 和 UNSW-NB15 数据集上训练了 CNN–LSTM 和 Transformer 模型，还测试了用神经网络融合 XGBoost 和随机森林的预测结果，能否提高多类攻击的分类准确率。">I trained CNN–LSTM and Transformer models on CSE-CIC-IDS2018 and UNSW-NB15. I also tested whether combining predictions from XGBoost and a random forest with a neural network could improve classification across attack types.</p>
         </template>
       </article>
     </section>
     <section class="wrap" id="projects" aria-labelledby="projects-title">
-      <h2 id="projects-title">Selected projects</h2>
+      <h2 id="projects-title" data-zh="精选项目">Selected projects</h2>
       <div class="pair">
         <article class="card project">
           <div class="cover ranking" aria-hidden="true"></div>
           <div class="project-text">
-          <p class="category">Recommender systems</p><h3>Cold-start ad ranking</h3>
-          <p class="summary">I used the text of a new ad to predict how people might respond before it had a history of clicks or purchases.</p>
-          <button class="more" data-details="ranking" aria-label="Read more about Cold-start ad ranking" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button>
+          <p class="category" data-zh="推荐系统">Recommender systems</p><h3 data-zh="广告冷启动排序">Cold-start ad ranking</h3>
+          <p class="summary" data-zh="新广告还没有点击或购买记录时，我用广告文案预测用户对它的反应。">I used the text of a new ad to predict how people might respond before it had a history of clicks or purchases.</p>
+          <button class="more" data-details="ranking" data-zh-label="查看广告冷启动排序的详情" aria-label="Read more about Cold-start ad ranking" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button>
           </div>
           <template id="ranking">
-            <p class="category">Cold-start ad ranking</p>
-            <h2 id="detail-title">What can you learn from an ad before anyone clicks?</h2>
-            <p>I fine-tuned Qwen2.5 on multilingual ad creatives and fed its embeddings into a model that jointly predicted clicks and conversions. The model improved conversion GAUC by 2.1% over a Wide & Deep baseline.</p>
-            <p>I then trained a smaller encoder to reproduce the embeddings. It cut the time needed to encode new ads by 85%.</p>
+            <p class="category" data-zh="广告冷启动排序">Cold-start ad ranking</p>
+            <h2 id="detail-title" data-zh="没人点过的新广告，应该排在什么位置？">What can you learn from an ad before anyone clicks?</h2>
+            <p data-zh="我用多语言广告素材微调 Qwen2.5，将生成的语义向量输入排序模型，联合预测点击率和转化率。相比 Wide &amp; Deep 基线，转化率预测的 GAUC 提升了 2.1%。">I fine-tuned Qwen2.5 on multilingual ad creatives and fed its embeddings into a model that jointly predicted clicks and conversions. The model improved conversion GAUC by 2.1% over a Wide & Deep baseline.</p>
+            <p data-zh="随后，我通过知识蒸馏训练了一个更小的编码器，让新广告的编码耗时减少了 85%。">I then trained a smaller encoder to reproduce the embeddings. It cut the time needed to encode new ads by 85%.</p>
           </template>
         </article>
         <article class="card project">
           <div class="cover reasoning" aria-hidden="true"></div>
           <div class="project-text">
-          <p class="category">Language models</p><h3>Adaptive inference</h3>
-          <p class="summary">I explored when a small language model benefits from reasoning step by step and when it can answer directly.</p>
-          <button class="more" data-details="reasoning" aria-label="Read more about Adaptive inference" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button>
+          <p class="category" data-zh="语言模型">Language models</p><h3 data-zh="自适应推理">Adaptive inference</h3>
+          <p class="summary" data-zh="我研究小语言模型在什么情况下需要逐步推理，什么时候可以直接作答。">I explored when a small language model benefits from reasoning step by step and when it can answer directly.</p>
+          <button class="more" data-details="reasoning" data-zh-label="查看自适应推理的详情" aria-label="Read more about Adaptive inference" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button>
           </div>
           <template id="reasoning">
-            <p class="category">Adaptive inference</p>
-            <h2 id="detail-title">Which questions need a longer answer?</h2>
-            <p>I trained Qwen2.5-3B on both direct answers and worked solutions. I compared supervised fine-tuning and preference training with a separate router that chooses a response style for each question.</p>
-            <p>The project includes the data preparation scripts, training code, router, and evaluation tools.</p>
-            <a class="repo-link" href="https://github.com/ClearloveZc/Adaptive-Inference-for-Reasoning-Length-in-Small-Language-Models" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#github"/></svg>View on GitHub</a>
+            <p class="category" data-zh="自适应推理">Adaptive inference</p>
+            <h2 id="detail-title" data-zh="哪些问题值得多花时间推理？">Which questions need a longer answer?</h2>
+            <p data-zh="我用直接答案和分步解题过程训练 Qwen2.5-3B，比较了监督微调、偏好训练和独立路由器三种方法。路由器根据每道题的特点选择回答方式。">I trained Qwen2.5-3B on both direct answers and worked solutions. I compared supervised fine-tuning and preference training with a separate router that chooses a response style for each question.</p>
+            <p data-zh="项目包含数据处理脚本、训练代码、路由器和评测工具。">The project includes the data preparation scripts, training code, router, and evaluation tools.</p>
+            <a class="repo-link" href="https://github.com/ClearloveZc/Adaptive-Inference-for-Reasoning-Length-in-Small-Language-Models" target="_blank" rel="noopener" data-zh="在 GitHub 上查看"><svg class="icon" aria-hidden="true"><use href="#github"/></svg>View on GitHub</a>
           </template>
         </article>
       </div>
     </section>
     <section class="wrap" id="education" aria-labelledby="education-title">
-      <h2 id="education-title">Education</h2>
+      <h2 id="education-title" data-zh="教育背景">Education</h2>
       <div class="school">
-        <div><h3>New York University</h3><p>M.S. in Computer Science, Courant Institute</p></div>
-        <div class="dates">2025 – 2027 (expected)<span>New York, NY</span></div>
+        <div><h3 data-zh="纽约大学">New York University</h3><p data-zh="柯朗数学科学研究所 · 计算机科学硕士">M.S. in Computer Science, Courant Institute</p></div>
+        <div class="dates" data-zh="2025 年入学，预计 2027 年毕业">2025 – 2027 (expected)<span data-zh="美国纽约">New York, NY</span></div>
       </div>
       <div class="school">
-        <div><h3>Beijing University of Posts and Telecommunications</h3><p>B.E. in Internet of Things Engineering</p></div>
-        <div class="dates">2021 – 2025 <span>Beijing, China</span></div>
+        <div><h3 data-zh="北京邮电大学">Beijing University of Posts and Telecommunications</h3><p data-zh="物联网工程学士">B.E. in Internet of Things Engineering</p></div>
+        <div class="dates" data-zh="2021–2025 年">2021 – 2025<span data-zh="中国北京">Beijing, China</span></div>
       </div>
     </section>
   </main>
   <footer class="band" id="contact">
     <div class="wrap">
-      <h2>Get in touch</h2>
+      <h2 data-zh="联系我">Get in touch</h2>
       <div class="contacts">
         <a href="mailto:chaizc1124@gmail.com" class="address">chaizc1124@gmail.com</a>
-        <button class="copy" hidden aria-label="Copy email address" title="Copy email address">
+        <button class="copy" hidden data-zh-label="复制邮箱地址" aria-label="Copy email address" title="Copy email address">
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.7"><rect x="8" y="3" width="12" height="15" rx="2.5"/><path d="M15 18v1a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h2"/></g></svg>
         </button>
         <span role="status"></span>
       </div>
       <div class="foot">
-        <p>© 2026 Zhenchao Chai</p>
+        <p data-zh="© 2026 柴震超">© 2026 Zhenchao Chai</p>
         <div class="socials">
           <a href="https://github.com/ClearloveZc" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#github"/></svg>GitHub</a>
           <a href="https://www.linkedin.com/in/zhenchao-chai/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#linkedin"/></svg>LinkedIn</a>
@@ -223,7 +243,7 @@
     </div>
   </footer>
   <dialog aria-labelledby="detail-title">
-    <form method="dialog"><button class="close" aria-label="Close details" autofocus><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button></form>
+    <form method="dialog"><button class="close" data-zh-label="关闭详情" aria-label="Close details" autofocus><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button></form>
     <div class="detail"></div>
   </dialog>
 </body>

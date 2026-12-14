@@ -10,7 +10,9 @@ const header = document.querySelector('header');
 function toggleMenu(open) {
   nav.classList.toggle('open', open);
   menu.setAttribute('aria-expanded', String(open));
-  menu.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  menu.setAttribute('aria-label', chinese
+    ? (open ? '关闭菜单' : '打开菜单')
+    : (open ? 'Close menu' : 'Open menu'));
 }
 menu.addEventListener('click', () => {
   const opening = !nav.classList.contains('open');
@@ -30,6 +32,67 @@ header.addEventListener('focusout', e => {
   if (e.relatedTarget && !header.contains(e.relatedTarget)) toggleMenu(false);
 });
 matchMedia('(max-width:760px)').addEventListener('change', () => toggleMenu(false));
+
+// Keep English in the HTML for visitors without JavaScript. Translate text nodes
+// in place so links, embedded icons, focus and the running canvas stay intact.
+const language=document.querySelector('.language');
+const translations=[];
+for (const root of [document,...Array.from(document.querySelectorAll('template'), t=>t.content)]) {
+  for (const el of root.querySelectorAll('[data-zh]')) {
+    const node=Array.from(el.childNodes).find(n=>n.nodeType===Node.TEXT_NODE && n.data.trim());
+    const en=node.data;
+    translations.push(zh=>{node.data=zh ? el.dataset.zh : en});
+  }
+  for (const el of root.querySelectorAll('[data-zh-label]')) {
+    const en=el.getAttribute('aria-label');
+    translations.push(zh=>{
+      const label=zh ? el.dataset.zhLabel : en;
+      el.setAttribute('aria-label',label);
+      if (el.hasAttribute('title')) el.title=label;
+    });
+  }
+  for (const el of root.querySelectorAll('[data-zh-content]')) {
+    const en=el.content;
+    translations.push(zh=>{el.content=zh ? el.dataset.zhContent : en});
+  }
+}
+
+let chinese=false;
+const languageKey='zhenchao-language';
+function setLanguage(zh) {
+  chinese=zh;
+  document.documentElement.lang=zh ? 'zh-CN' : 'en';
+  for (const update of translations) update(zh);
+  for (const bio of document.querySelectorAll('.bio')) {
+    bio.hidden=bio.lang!==document.documentElement.lang;
+  }
+  language.querySelector('span').textContent=zh ? 'EN' : '中文';
+  language.lang=zh ? 'en' : 'zh-CN';
+  language.setAttribute('aria-label',zh ? 'Switch to English' : '切换到中文');
+  document.querySelector('.contacts [role="status"]').textContent='';
+  toggleMenu(false);
+}
+const requestedLanguage=new URLSearchParams(location.search).get('lang');
+let preferredLanguage=requestedLanguage;
+if (!['zh','en'].includes(preferredLanguage)) {
+  try { preferredLanguage=localStorage.getItem(languageKey) } catch {}
+}
+setLanguage(preferredLanguage==='zh');
+language.hidden=false;
+language.addEventListener('click',()=>{
+  // Hold the section in place even when a translated paragraph takes fewer lines.
+  const nearTop=header.offsetHeight+12;
+  const anchor=sections.find(section=>section.getBoundingClientRect().bottom>nearTop);
+  const previousTop=anchor?.getBoundingClientRect().top;
+  setLanguage(!chinese);
+  const code=chinese ? 'zh' : 'en';
+  try { localStorage.setItem(languageKey,code) } catch {}
+  const url=new URL(location.href);
+  url.searchParams.set('lang',code);
+  history.replaceState(history.state,'',url);
+  if (anchor) window.scrollBy({top:anchor.getBoundingClientRect().top-previousTop,behavior:'instant'});
+  showCurrentSection();
+});
 
 let current = -1;
 function showCurrentSection() {
@@ -74,11 +137,11 @@ if (navigator.clipboard?.writeText) {
     const status = document.querySelector('[role="status"]');
     try {
       await navigator.clipboard.writeText(address.textContent);
-      status.textContent = 'Copied';
+      status.textContent = chinese ? '邮箱地址已复制' : 'Copied';
     } catch {
       const selection = window.getSelection();
       selection.selectAllChildren(address);
-      status.textContent = 'Email selected. Copy it to your clipboard.';
+      status.textContent = chinese ? '已选中邮箱地址，请手动复制。' : 'Email selected. Copy it to your clipboard.';
     }
     clearTimeout(timer);
     timer = setTimeout(() => { status.textContent = '' }, 3000);

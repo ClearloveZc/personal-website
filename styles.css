@@ -81,6 +81,10 @@ h1 { font-size:clamp(3.35rem,5.8vw,5.2rem); font-weight:650; letter-spacing:-.05
 .socials a:last-child .icon:has(use[href="#mail"]) { width:1.4rem; height:1.4rem }
 .sculpture { width:116%; margin-left:-8%; aspect-ratio:1.17; position:relative; user-select:none; touch-action:pan-y }
 #field { display:block; position:absolute; inset:0; width:100%; height:100% }
+@media (prefers-reduced-motion:no-preference) and (pointer:fine) {
+  #field { cursor:grab }
+  #field:active { cursor:grabbing }
+}
 
 .band { background:var(--bg-grouped) }
 main > section:not(.hero), footer { padding-block:clamp(3.5rem,5vw,5rem) clamp(4rem,6vw,6rem) }
@@ -96,7 +100,7 @@ h3 { font-size:1.7rem; line-height:1.17; letter-spacing:-.037em; font-weight:620
 .dates { font-size:.9375rem; text-align:right; line-height:1.5; color:var(--label-2); margin-left:auto; letter-spacing:-.012em }
 .dates span { display:block; color:var(--label-3); font-size:.875rem }
 .role { letter-spacing:-.023em; font-size:1.26rem; font-weight:600; line-height:1.32 }
-.focus-area, .position p span { color:var(--accent-text); font-weight:500; letter-spacing:-.01em; font-size:.96rem; line-height:1.4; margin-top:.24rem; display:block }
+.focus-area { color:var(--accent-text); font-weight:500; letter-spacing:-.01em; font-size:.96rem; line-height:1.4; margin-top:.24rem; display:block }
 .summary, .school p, .detail p:not(.category) { margin-top:.65rem; color:var(--label-2); line-height:1.55; letter-spacing:-.01em; text-wrap:pretty }
 .close, .copy { border-radius:50%; width:2.75rem; height:2.75rem }
 button.more { position:absolute; inset:0; width:100%; height:100%; border-radius:inherit }
@@ -209,30 +213,48 @@ html:has(dialog[open]) { overflow:hidden }
   .bio { font-size:1rem }
   h1 { font-size:clamp(2.42rem,11.8vw,2.72rem) }
 }
-/* Additional roles keep their dates and summaries in view. */
-.role, .focus-area, .position p, .study h3 { text-wrap:balance }
+/* Both rows use the same job cards. Align the text across the three narrower cards. */
+.oideion { background:#1a3841 }
+.aishang { background:#98183e }
+.tiger { display:block; background:#ffe100; padding:2px }
+.role, .focus-area, .study h3, .job h3 { text-wrap:balance }
+.job h3 { min-width:0 }
+.job .dates { flex:none }
 .other-jobs {
-  margin-top:clamp(1rem,1.85vw,1.8rem);
-  padding:0 var(--pad);
-  background:var(--bg-cell);
-  border-radius:1.65rem;
-}
-.job-row {
   display:grid;
-  grid-template-columns:minmax(0, 1.05fr) minmax(0, 1.49fr) auto 2.1rem;
-  align-items:center;
-  gap:clamp(1rem,2.45vw,2.75rem);
-  padding:1.7rem 0;
-  position:relative;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  column-gap:clamp(1rem,1.85vw,1.8rem);
+  margin-top:clamp(1rem,1.85vw,1.8rem);
 }
-.job-row + .job-row { border-top:1px solid var(--separator) }
-.position h3 { font-size:1.25rem; line-height:1.22; letter-spacing:-.027em; text-wrap:balance }
-.position p { color:var(--label-2); font-size:1rem; letter-spacing:-.015em; margin-top:.23rem }
-.job-summary { font-size:1rem; color:var(--label-2); line-height:1.52; letter-spacing:-.009em; text-wrap:pretty }
-.job-row .dates { min-width:9.7rem }
-.job-row .more { justify-content:flex-end }
-.job-row .icon { position:static }
-.job-row:focus-within { outline:3px solid var(--accent); border-radius:.75rem; outline-offset:6px }
+@media (min-width:1101px) {
+  .other-jobs .job {
+    display:grid;
+    grid-row:span 4;
+    grid-template-rows:subgrid;
+    align-content:start;
+    padding-inline:clamp(1.45rem,2.15vw,2.1rem);
+  }
+  .other-jobs .job-top { display:grid; grid-template-columns:auto 1fr; margin-bottom:1.35rem; gap:.9rem 1rem }
+  .other-jobs h3 { font-size:clamp(1.35rem,1.75vw,1.6rem) }
+  .other-jobs .dates { margin:0; grid-column:1/-1; text-align:left; display:flex; flex-wrap:wrap; gap:.1rem .75rem; align-items:baseline }
+  .other-jobs .role { font-size:1.14rem }
+  .other-jobs .summary { font-size:1rem }
+}
+@media (max-width:1100px) {
+  .other-jobs { grid-template-columns:1fr; gap:clamp(1rem,1.85vw,1.8rem) }
+  .other-jobs .job-top { margin-bottom:1.15rem }
+}
+@media (max-width:900px) {
+  .job-top { display:grid; grid-template-columns:auto 1fr }
+  .job .dates { grid-column:1/-1; display:flex; align-items:baseline; flex-wrap:wrap; gap:.1rem .8rem }
+  .job .dates span { margin:0 }
+}
+@media (max-width:760px) {
+  .other-jobs { gap:1.25rem; margin-top:1.25rem }
+}
+@media (max-width:370px) {
+  .job h3 { font-size:1.25rem }
+}
 .study { display:grid; grid-template-columns:1.08fr 1fr; gap:clamp(2rem,4vw,4.4rem); align-items:center }
 .study h3 { font-size:clamp(1.65rem,2.35vw,2.15rem); letter-spacing:-.038em }
 .study .category { display:flex; flex-wrap:wrap; gap:.25rem 1rem; margin-bottom:1rem }
@@ -251,9 +273,6 @@ html:not(.js) .study { grid-template-columns:1fr }
   .signal { color:#67c5ff; background:linear-gradient(140deg,#0c1a36,#132443 50%,#231f45) }
 }
 @media (max-width:1000px) {
-  .job-row { grid-template-columns:minmax(0,1fr) auto 2.1rem; gap:.8rem 1.2rem }
-  .job-row .dates { grid-column:2; grid-row:1 }
-  .job-summary { grid-column:1/3; grid-row:2 }
   .study { grid-template-columns:1.35fr 1fr; gap:1.4rem }
   .signal { aspect-ratio:1.3 }
 }
@@ -261,21 +280,12 @@ html:not(.js) .study { grid-template-columns:1fr }
   nav { margin-left:.5rem; gap:1.15rem }
 }
 @media (max-width:760px) {
-  .other-jobs { margin-top:1.25rem; border-radius:1.4rem }
   .study { grid-template-columns:1fr }
   .study .summary { max-width:none }
   .signal { aspect-ratio:2.1; border-radius:1.4rem }
   .study .category { margin-bottom:.7rem }
-  .job-row { padding:1.45rem 0; gap:.6rem 1rem }
-  .job-row .more { align-items:flex-start; padding-top:1.45rem }
-  .job-summary { grid-column:1/-1 }
-  .position h3 { font-size:1.18rem }
 }
 @media (max-width:580px) {
-  .job-row { grid-template-columns:1fr 2.1rem }
-  .job-row .dates { grid-row:2; grid-column:1/-1; margin:0; min-width:0; display:flex; gap:.12rem .65rem; flex-wrap:wrap; font-size:.9rem; text-align:left }
-  .job-summary { grid-row:3 }
-  .position p { margin-top:.25rem }
   .signal { aspect-ratio:1.62 }
 }
 @media (prefers-reduced-motion:reduce) {
@@ -286,4 +296,38 @@ html:not(.js) .study { grid-template-columns:1fr }
 @media (prefers-reduced-transparency:reduce) {
   .header { background:var(--bg); backdrop-filter:none }
   dialog::backdrop { backdrop-filter:none; background:#000b }
+}
+
+/* Language switch and Chinese typography */
+.bar-actions { display:flex; align-items:center; gap:clamp(.7rem,1.4vw,1.4rem) }
+.language { color:var(--label-2); font-size:.91rem; font-weight:500; gap:.35rem; border-radius:1.5rem; padding:0 .25rem; min-width:3.5rem }
+.language svg { width:1.13rem; height:1.13rem }
+.language:hover { color:var(--accent-text) }
+:root[lang="zh-CN"] { --font:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif }
+:root[lang="zh-CN"] :is(h1,h2,h3,.bio,.role,.summary,.detail p,.category,.dates,.focus-area,.school p) { letter-spacing:0 }
+:root[lang="zh-CN"] :is(h1,h2,h3) { line-height:1.22 }
+:root[lang="zh-CN"] .bio { max-width:22em; line-height:1.8 }
+:root[lang="zh-CN"] :is(.summary,.detail p,.school p) { line-height:1.78 }
+:root[lang="zh-CN"] .study .category { row-gap:.45rem }
+:root[lang="zh-CN"] .role { line-height:1.5 }
+:root[lang="zh-CN"] .dates { line-height:1.55 }
+@media (min-width:761px) and (max-width:1060px) {
+  nav { margin-left:0; gap:1.1rem }
+  .bar-actions { gap:.5rem }
+  .contact-link { padding-inline:.95rem }
+}
+@media (max-width:760px) {
+  .bar-actions { margin-left:auto; gap:.6rem }
+}
+@media (max-width:370px) {
+  .bar-actions { gap:.45rem }
+  .language svg { display:none }
+  .language { padding:0 }
+  .contact-link { padding-inline:.68rem; font-size:.85rem }
+  .js button.menu { margin-left:.1rem }
+}
+@media (max-width:310px) {
+  .brand svg { width:2.2rem }
+  .bar-actions { gap:0 }
+  .contact-link { padding-inline:.5rem; font-size:.79rem }
 }
