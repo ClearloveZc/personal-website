@@ -1,6 +1,6 @@
 # Zhenchao Chai
 
-[Visit the website](https://zhenchao-chai.inwardvine2.chatgpt.site)
+[Visit the website](https://clearlovezc.github.io/personal-website/)
 
 A personal site covering my internships in AI and software engineering, network security research at BUPT, and selected projects. The site uses static HTML, CSS, inline SVG and vanilla JavaScript. It makes no requests for third-party assets and has no build step.
 
@@ -18,7 +18,9 @@ From the repository root, run `python3 -m http.server 8000` and open [localhost]
 
 ## Publish
 
-Serve this directory with a static host. The published link above is hosted on ChatGPT Sites. This repository contains the same site files, with the deployment-specific metadata omitted. Pushing a commit here does not automatically redeploy that link.
+GitHub Pages publishes the root of the `main` branch over HTTPS. The `.nojekyll` file tells GitHub to serve the static files directly. Keep asset links relative so they work under `/personal-website/` as well as on localhost.
+
+Check the [deployment history](https://github.com/ClearloveZc/personal-website/actions) after a push. The [Pages settings](https://github.com/ClearloveZc/personal-website/settings/pages) should show **Deploy from a branch** with `main` and `/ (root)`.
 
 ## Design and credits
 
